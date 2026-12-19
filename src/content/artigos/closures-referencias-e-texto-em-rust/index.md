@@ -5,6 +5,7 @@ date: 2026-12-19
 tags: [tecnologia, rust, closures, ownership, borrowing]
 cover: ./concept_rust.png
 coverAlt: 'Desenho à mão em preto e branco: o logo do Rust ligado a uma closure que captura taxa, ao ownership de um texto e a uma referência &str para um trecho da string'
+featured: true
 ---
 
 Este artigo explica dois conjuntos de conceitos centrais para entender a linguagem Rust, a partir de ***ownership*** e
