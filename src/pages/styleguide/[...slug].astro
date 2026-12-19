@@ -21,8 +21,8 @@ const tokens = [
   'muted',
   'rule',
 ];
-const post = (await getEntry('artigos', 'artigo-com-capa'))!;
-const tabela = (await getEntry('artigos', 'sem-capa-com-tabela'))!;
+const post = (await getEntry('artigos', 'notes-one-piece-world-introduction'))!;
+const tabela = (await getEntry('artigos', 'closures-referencias-e-texto-em-rust'))!;
 const { Content } = await render(post);
 const { Content: Tabela } = await render(tabela);
 ---
