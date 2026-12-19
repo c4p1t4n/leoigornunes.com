@@ -82,8 +82,7 @@ com_taxa
 ```
 
 #### Em Python e Elixir
-A ideia existe nas duas linguagens, e a escrita é parecida. No Python é o `lambda`; no Elixir, a função anônima `fn`, usada o
-tempo todo:
+A ideia existe nas duas linguagens, e a escrita é parecida. No Python é o `lambda`; no Elixir, a função anônima `fn`:
 ```python
 taxa = 10
 com_taxa = lambda preco: preco + taxa            # Python
@@ -101,12 +100,49 @@ let com_taxa = |preco| preco + taxa;             // Rust
 com_taxa(100);                                   // 110
 ```
 
-| | Python | Elixir | Rust |
-|---|---|---|---|
-| parâmetros | entre `lambda` e `:` | entre `fn` e `->` | entre os pipes |
-| sem parâmetros | `lambda: 2 + 2` | `fn -> 2 + 2 end` | `\|\| 2 + 2` |
-| corpo | uma expressão só; para mais, usa-se `def` | uma ou várias linhas, até o `end` | uma expressão, ou várias linhas entre `{ }` |
-| usa as variáveis de fora | sim | sim | sim |
+A diferença aparece quando mudam os parâmetros e o tamanho do corpo. Nos três casos, `taxa` continua valendo 10, e a função a
+enxerga mesmo sendo de fora.
+
+No **Python**, o `lambda` aceita uma expressão só. Para várias linhas, usa-se `def`:
+```python
+dobro = lambda x: x * 2              # um parâmetro
+soma = lambda a, b: a + b            # dois
+quatro = lambda: 2 + 2               # nenhum
+
+def total(preco):                    # várias linhas: já não é lambda
+    com_taxa = preco + taxa
+    return com_taxa * 2
+
+dobro(5), soma(1, 2), quatro(), total(100)        # (10, 3, 4, 220)
+```
+
+No **Elixir**, o `fn` aceita várias linhas, até o `end`:
+```elixir
+dobro = fn x -> x * 2 end            # um parâmetro
+soma = fn a, b -> a + b end          # dois
+quatro = fn -> 2 + 2 end             # nenhum
+
+total = fn preco ->                  # várias linhas
+  com_taxa = preco + taxa
+  com_taxa * 2
+end
+
+{dobro.(5), soma.(1, 2), quatro.(), total.(100)}  # {10, 3, 4, 220}
+```
+
+No **Rust**, várias linhas vão entre `{ }`, e a última expressão é o retorno:
+```rust
+let dobro = |x| x * 2;               // um parâmetro
+let soma = |a, b| a + b;             // dois
+let quatro = || 2 + 2;               // nenhum
+
+let total = |preco| {                // várias linhas
+    let com_taxa = preco + taxa;
+    com_taxa * 2
+};
+
+(dobro(5), soma(1, 2), quatro(), total(100));     // (10, 3, 4, 220)
+```
 
 #### Uma closure só roda quando é chamada
 ```rust
@@ -144,16 +180,23 @@ f(x) = √x,   para todo x ≥ 0
 ```
 Ela não lista os números que aceita. Diz a **condição**, `x ≥ 0`, e serve para qualquer número que a cumpra. A trait faz o mesmo
 com tipos:
+A condição é conferida no **tipo** de `work`, e não no valor. `Fn()` quer dizer "pode ser chamado sem argumentos, sem
+devolver nada":
 ```rust
-fn executa(work: impl Fn()) { work(); }   // para todo tipo que implemente Fn()
-```
+fn executa(work: impl Fn()) { work(); }   // para todo tipo que cumpra Fn()
+fn diz_oi() { println!("oi"); }
 
-| Na matemática | Em Rust |
-|---|---|
-| `x` | `work` |
-| a condição `x ≥ 0` | a trait `Fn()` |
-| o conjunto dos números que a cumprem | o conjunto dos tipos que implementam a trait |
-| `√(-1)` não está definida nos reais | passar um `i32` não compila |
+executa(diz_oi);                 // cumpre: fn sem parâmetros
+executa(|| println!("olá"));     // cumpre: closure sem parâmetros
+executa(5);                      // não compila: um i32 não pode ser chamado
+executa(|x: i32| {});            // não compila: pede um argumento
+```
+Na raiz quadrada, `x ≥ 0` separa um conjunto de **números**. Aqui, `Fn()` separa um conjunto de **tipos**: todos os que passam
+na condição, como o de `diz_oi` e o de cada closure sem parâmetros. `i32` e `String` ficam de fora.
+
+Então a trait é a **condição**, e não um tipo nem uma classe. Quem a cumpre são os tipos, e dizer que um tipo "implementa a
+trait" é dizer que ele cumpre a condição. Isso importa porque cada closure tem um tipo sem nome: não dá para escrever "aceito o
+tipo tal", só "aceito qualquer tipo que saiba fazer isto".
 
 #### Outras traits
 As traits das closures são só três entre muitas. Algumas da biblioteca padrão:
@@ -182,6 +225,21 @@ impl Saudacao for Pessoa {             // Pessoa passa a saber cumprimentar
 fn cumprimenta(alguem: &impl Saudacao) { println!("{}", alguem.ola()); }
 
 cumprimenta(&Pessoa { nome: String::from("Ana") });   // Olá, Ana
+```
+```
+-> Saudacao                   a condição: saber executar ola()
+-> Pessoa                     um tipo que cumpre a condição
+-> impl Saudacao for Pessoa   onde se declara que ele cumpre
+```
+Há uma diferença em relação à matemática. O 4 cumpre `x ≥ 0` só por ser o que é, mas em Rust não basta o tipo ter um método com
+o mesmo nome: ele só entra no conjunto quando existe o `impl Saudacao for ...`. Nas closures você não vê esse `impl`, porque o
+compilador o escreve sozinho.
+
+Também dá para formar um tipo a partir de uma trait, com `dyn`. `dyn Fn()` é o tipo "algum valor que cumpre `Fn()`", e permite
+guardar closures diferentes na mesma lista:
+```rust
+let acoes: Vec<Box<dyn Fn()>> = vec![Box::new(diz_oi), Box::new(|| println!("olá"))];
+for acao in &acoes { acao(); }   // oi, olá
 ```
 
 #### As três traits das closures
