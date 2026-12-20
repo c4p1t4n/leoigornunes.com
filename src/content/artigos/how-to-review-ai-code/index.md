@@ -1,5 +1,5 @@
 ---
-title: "How to Review AI Code: voltando ao passado para entender os bons padrões"
+title: "AI Writes, You Review: o taste por trás de um bom código"
 description: "Meaningful names, functions, stepdown rule, comments, arquitetura e code smells: as partes centrais do Clean Code e o que elas ensinam sobre code review."
 date: 2026-12-20
 tags: ["tecnologia", "clean-code", "best-practices", "code-review", "livros"]
