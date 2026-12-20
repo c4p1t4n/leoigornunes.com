@@ -1,6 +1,6 @@
 ---
 title: "AI Writes, You Review: o taste por trás de um bom código"
-description: "Meaningful names, functions, stepdown rule, comments, arquitetura e code smells: as partes centrais do Clean Code e o que elas ensinam sobre code review."
+description: "Dos princípios do Clean Code à arquitetura de código: o que eles ensinam sobre code review."
 date: 2026-12-20
 tags: ["tecnologia", "clean-code", "best-practices", "code-review", "livros"]
 draft: false
@@ -20,11 +20,11 @@ Quando tudo é gerado por AI e a média do código gerado é padronizada (para m
 
 Usei o livro em questão para formar opinião sobre código quando eu ainda nem trabalhava com code bases grandes o suficiente para formar a minha forma de escrever, e ele foi importante para moldar essa opinião. Existem pontos com os quais não concordo 100%, e isso é bom.
 
-Ter o senso de olhar e pensar “bem, não é assim que eu gostaria que meu código estivesse estruturado”, ou ter o sentimento de que algo está diferente do que gostaria, é importante para formar o senso crítico, o tal do “taste”, e para crescer tecnicamente.
+Ter o senso de olhar e pensar “bem, não é assim que eu gostaria que meu código estivesse estruturado” é importante para formar o senso crítico, o tal do “taste”, e para crescer tecnicamente. Ainda assim, existe uma diferença entre não gostar de uma implementação e identificar um problema real nela, e é importante conseguir justificar a sua opinião, mostrando quando uma decisão prejudica a legibilidade, a manutenção ou o comportamento do sistema.
 
 ## Meaningful Names
 
-Uma das grandes dificuldades consolidadas anteriormente na programação era escrever bons nomes de variáveis, funções etc.
+Uma das dificuldades mais recorrentes na programação sempre foi escrever bons nomes para variáveis, funções etc.
 
 Por exemplo, ao lidar com números era sempre confuso qual nome real dar a uma variável. Um exemplo plausível para quem está começando na faculdade e fazendo seus primeiros algoritmos é um programa que calcula a média das notas:
 
@@ -209,7 +209,7 @@ fn registrar_ordem(ordem: &Ordem) -> Result<(), Erro> {
 
 Dessa forma a função fica mais clara para quem lê: cada linha diz o que acontece, sem precisar entender como acontece.
 
-O nome da função deve dizer o que é feito e já é a própria documentação de sua funcionalidade. Não se deve ter comentários para explicar o contexto: uma função com nome maior é preferível a uma menor sem significado.
+O nome da função deve revelar a sua intenção. Quando isso acontece, a chamada vira a própria forma de documentação: quem lê entende o que está acontecendo sem precisar abrir a implementação. Por isso, uma função com nome maior é preferível a uma menor sem significado.
 
 ```python
 # verifica se a ordem pode ser enviada para a bolsa
@@ -400,7 +400,11 @@ Tudo isso para fazer `preco * 1.1`. Cada peça segue um pattern conhecido, mas o
 
 ## Arquitetura de código
 
-Essa é uma parte que está fora do Clean Code, mas foi a que me fez buscar ajustar tudo. Quando fui revisar, o meu projeto estava todo junto dentro de uma pasta `main`, e não era claro para mim o que fazia parte do quê. O Uncle Bob tem o *Clean Architecture*, que confesso que nunca li. Mas não é preciso ser nenhum gênio para entender as principais arquiteturas de código que existem, os conceitos são relativamente simples: a arquitetura organiza o projeto como um todo, onde cada coisa fica e quem pode depender de quem. Não existe uma certa, existem padrões que se encaixam melhor de acordo com o projeto e a preferência do time. Alguns dos mais conhecidos, bem resumidos:
+Até aqui, falei principalmente sobre como avaliar pequenas partes de uma code base: nomes, funções, comentários e abstrações. Mas existe outro nível de decisão que também faz diferença na hora de revisar código: como as responsabilidades estão organizadas no projeto e quais partes podem depender de quais outras.
+
+Essa é uma parte que está fora do Clean Code, mas foi a que me fez buscar ajustar tudo. Quando fui revisar, o meu projeto estava todo junto dentro de uma pasta `main`, e não era claro para mim o que fazia parte do quê. O Uncle Bob tem o *Clean Architecture*, que confesso que nunca li. Mas não é preciso ser nenhum gênio para entender as principais arquiteturas de código que existem, os conceitos são relativamente simples: a arquitetura organiza o projeto como um todo, onde cada coisa fica e quem pode depender de quem. Não existe uma certa, existem padrões que se encaixam melhor de acordo com o projeto e a preferência do time.
+
+Esses conceitos não são necessariamente alternativas entre si. Alguns organizam a estrutura da aplicação, outros definem como as dependências devem funcionar e outros orientam a modelagem do domínio. Inclusive, é possível combinar mais de um no mesmo projeto. Alguns dos mais conhecidos, resumidos:
 
 ### MVC (Model, View, Controller)
 
