@@ -79,7 +79,11 @@ Antes de adentrar nas especificidades do broadcast, vamos ver os detalhes relaci
 
 Shuffle é o processo de redistribuição dos dados entre as partições e ocorre em operações onde os dados precisam ser agregados ou processados de forma conjunta e necessitam que dados de diferentes partições sejam enviados para os mesmos nodes, é necessário quando realizado algumas operações como `groupBy()`, `join()`, `repartition()`, `distinct()`, pois envolve a troca de dados entre diferentes partições ou nodes.
 
-Um exemplo visual de uma operação group by pode ser visto no vídeo [Spark Basics | Shuffling](https://www.youtube.com/watch?v=ffHboqNoW_A), do canal Palantir Developers.
+Exemplo visual de uma operação group by:
+
+![Dois executors com registros de animais misturados entre as partições no stage 1 e, depois do shuffle, agrupados por tipo de animal no stage 2](./shuffle-group-by.png)
+
+*Fonte: [Spark Basics | Shuffling](https://www.youtube.com/watch?v=ffHboqNoW_A), canal Palantir Developers.*
 
 O shuffling é um processo necessário para muitas operações do spark, porém caso feito de forma extensiva pode se tornar um problema de performance. Dentro dos problemas comuns que podemos enfrentar o shuffling excessivo em joins é um deles. Quando realizamos um join entre um dataframe grande e um dataframe pequeno, o join tradicional causa um volume desnecessário de shuffling, porém caso um dos dataframes seja pequeno o bastante para caber na memória do driver e de cada executor, podemos utilizar a função `broadcast()` onde o dataframe é enviado para todos os nodes e a operação de join ocorre localmente no node sem a necessidade do shuffling.
 
@@ -212,7 +216,13 @@ Join type: Inner
 Join condition: None
 ```
 
-Por padrão, em um join tradicional, os dados são (1) lidos, (2) embaralhados entre os nodes e partições, (3) ordenados e mergeados, (4) o join é realizado e (5) agregados. O artigo [Sort Merge Join: Visual Flow inside Executors](https://medium.com/@shaantanutripathi/sort-merge-join-visual-flow-inside-executors-5d512cc8e515) tem uma ótima imagem mostrando essas etapas e explica mais no detalhe sobre essas operações.
+Visualização das etapas do SortMergeJoin:
+
+![Etapas do SortMergeJoin entre dois executors: leitura, shuffle, sort e merge, join e agregação](./sort-merge-join.png)
+
+*Fonte: [Sort Merge Join: Visual Flow inside Executors](https://medium.com/@shaantanutripathi/sort-merge-join-visual-flow-inside-executors-5d512cc8e515).*
+
+Na imagem acima é possível visualizar mais claramente como ocorre um join tradicional, por padrão os dados são (1) lidos, (2) embaralhados entre os nodes e partições, (3) ordenados e mergeados, (4) o join é realizado e (5) agregados. A imagem tem como referência um ótimo artigo explicando mais no detalhe sobre essas operações.
 
 Código de referência:
 
@@ -240,7 +250,13 @@ Join type: Inner
 Join condition: None
 ```
 
-Com o BroadcastHashJoin, os dados do `df_small` são copiados para dentro de cada worker node e, após isso, é realizado o hash join local em cada node. O artigo [Join Strategies in Apache Spark — Deep Dive](https://towardsdev.com/apache-spark-join-strategies-deep-dive-26bf7e85db28) tem uma imagem que mostra esse fluxo e aborda diferentes estratégias de join no spark.
+Visualização do BroadcastHashJoin:
+
+![O driver envia o Small DF para quatro worker nodes, e cada um faz o hash join local com a sua parte do Large DF, sem shuffle](./broadcast-hash-join.png)
+
+*Fonte: [Join Strategies in Apache Spark — Deep Dive](https://towardsdev.com/apache-spark-join-strategies-deep-dive-26bf7e85db28).*
+
+Na imagem acima é fácil compreender como funciona o broadcast com o BroadcastHashJoin, onde os dados do `df_small` são copiados para dentro de cada worker node e, após isso, é realizado o hash join local em cada node. O artigo de referência aborda diferentes estratégias de join no spark.
 
 ### Parte 03: exibição das colunas e otimização do plan
 
