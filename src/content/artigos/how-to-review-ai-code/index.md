@@ -468,6 +468,7 @@ Não use a AI como muleta: desenvolva o seu taste.
 
 ## Notas do autor
 
-Este texto é uma leitura do livro aplicada ao meu dia a dia, e serve antes de tudo como nota do meu próprio aprendizado. Os exemplos foram escritos em Rust e Python.
-
-O artigo foi escrito com o uso de AI como ferramenta de auxílio na geração de exemplos, na correção ortográfica e na reescrita para melhor entendimento.
+- Este texto é uma leitura do livro aplicada ao meu dia a dia e serve, antes de tudo, como nota do meu próprio aprendizado.
+- Nem tudo do livro foi comentado aqui. Partes como testes e error handling ficaram de fora por eu ainda não ter propriedade suficiente nesses assuntos para escrever sobre eles.
+- Os exemplos foram escritos em Rust e Python.
+- O artigo foi escrito com o uso de AI como ferramenta de auxílio na geração de exemplos, na correção ortográfica e na reescrita para melhor entendimento.
