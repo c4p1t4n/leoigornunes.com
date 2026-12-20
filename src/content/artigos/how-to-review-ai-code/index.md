@@ -6,11 +6,11 @@ tags: ["tecnologia", "clean-code", "best-practices", "code-review", "livros"]
 draft: false
 ---
 
-### Motivação
-
-Antes de começar o artigo, vou contar sobre a sua motivação. Eu estava criando uma ferramenta em Rust que processa mensagens de market data da bolsa de valores, de forma AI first. Não escrevi uma única linha de código até iniciar a revisão.
-
-Quando fui revisar, o código funcionava, mas a arquitetura e a organização do projeto estavam péssimas. Foi então que, depois de alguns anos, peguei novamente o Clean Code do Uncle Bob e revisitei alguns conceitos, e foi aí que tive a ideia deste artigo. O próprio Kent Beck fala sobre isso; se quiser um artigo provavelmente muito melhor que o meu, fica aqui a referência, [Party of One for Code Review](https://open.substack.com/pub/tidyfirst/p/party-of-one-for-code-review). Antes de tudo, este artigo serve como notas do meu próprio aprendizado.
+> **Nota do autor**
+>
+> Antes de começar o artigo, vou contar sobre a sua motivação. Eu estava criando uma ferramenta em Rust que processa mensagens de market data da bolsa de valores, de forma AI first. Não escrevi uma única linha de código até iniciar a revisão.
+>
+> Quando fui revisar, o código funcionava, mas a arquitetura e a organização do projeto estavam péssimas. Foi então que, depois de alguns anos, peguei novamente o Clean Code do Uncle Bob e revisitei alguns conceitos, e foi aí que tive a ideia deste artigo. O próprio Kent Beck fala sobre isso; se quiser um artigo provavelmente muito melhor que o meu, fica aqui a referência, [Party of One for Code Review](https://open.substack.com/pub/tidyfirst/p/party-of-one-for-code-review). Antes de tudo, este artigo serve como notas do meu próprio aprendizado.
 
 ## Intro
 
