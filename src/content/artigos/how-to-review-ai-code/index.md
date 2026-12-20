@@ -8,13 +8,13 @@ draft: false
 
 ### Motivação
 
-Antes de começar o artigo, vou contar sobre a sua motivação. Eu estava criando uma ferramenta em Rust que processa mensagens de market data da bolsa de valores, de forma AI first: não escrevi uma única linha de código até iniciar a revisão.
+Antes de começar o artigo, vou contar sobre a sua motivação. Eu estava criando uma ferramenta em Rust que processa mensagens de market data da bolsa de valores, de forma AI first. Não escrevi uma única linha de código até iniciar a revisão.
 
-Quando fui revisar, o código funcionava, mas a arquitetura e a organização do projeto estavam péssimas. Foi então que, depois de alguns anos, peguei novamente o Clean Code do Uncle Bob e revisitei alguns conceitos, e foi aí que tive a ideia deste artigo. O próprio Kent Beck fala sobre isso; se quiser um artigo provavelmente muito melhor que o meu, aqui está a referência: [Party of One for Code Review](https://open.substack.com/pub/tidyfirst/p/party-of-one-for-code-review). Antes de tudo, este artigo serve como notas do meu próprio aprendizado.
+Quando fui revisar, o código funcionava, mas a arquitetura e a organização do projeto estavam péssimas. Foi então que, depois de alguns anos, peguei novamente o Clean Code do Uncle Bob e revisitei alguns conceitos, e foi aí que tive a ideia deste artigo. O próprio Kent Beck fala sobre isso; se quiser um artigo provavelmente muito melhor que o meu, fica aqui a referência, [Party of One for Code Review](https://open.substack.com/pub/tidyfirst/p/party-of-one-for-code-review). Antes de tudo, este artigo serve como notas do meu próprio aprendizado.
 
 ## Intro
 
-AI já escreve código de qualidade, e não existe mais discussão sobre essa capacidade: programadores muito melhores que eu já têm consenso sobre isso ([Linus Torvalds, Linux is not anti AI](https://www.phoronix.com/news/Linux-Is-Not-Anti-AI)). Mas um ponto muito discutido na AI era é o “taste” (["Taste" is the new 10x](https://dev.to/adioof/taste-is-the-new-10x-senior-devs-who-cant-curate-ai-output-are-cooked-48ld)).
+AI já escreve código de qualidade, e não existe mais discussão sobre essa capacidade. Programadores muito melhores que eu já têm consenso sobre isso ([Linus Torvalds, Linux is not anti AI](https://www.phoronix.com/news/Linux-Is-Not-Anti-AI)). Mas um ponto muito discutido na AI era é o “taste” (["Taste" is the new 10x](https://dev.to/adioof/taste-is-the-new-10x-senior-devs-who-cant-curate-ai-output-are-cooked-48ld)).
 
 Quando tudo é gerado por AI e a média do código gerado é padronizada (para melhor, de forma geral), o “taste”, ou a habilidade de ter opinião própria, é ABSURDAMENTE relevante, porque a AI é confiante e pode errar com confiança. Saber filtrar o AI slop e conseguir produzir com qualidade real, usando a AI como ferramenta e não como uma muleta que substitui o pensamento crítico e as decisões importantes, é um diferencial nos dias atuais.
 
@@ -136,7 +136,7 @@ let d = 30;
 let l: Vec<_> = ops.iter().filter(|o| o.s == 2).collect();
 ```
 
-Não é possível identificar pelo nome o que é `d`, é possível presumir diferentes contextos: dias, dólar, desconto etc. E o número `2`? Sem o contexto, somente a pessoa no momento em que escreveu consegue entender, e após algum tempo ela se esquece também. Quantas vezes já aconteceu de voltar a um código de três meses atrás e não conseguir entender o próprio código hahaha
+Não é possível identificar pelo nome o que é `d`, é possível presumir diferentes contextos, como dias, dólar, desconto etc. E o número `2`? Sem o contexto, somente a pessoa no momento em que escreveu consegue entender, e após algum tempo ela se esquece também. Quantas vezes já aconteceu de voltar a um código de três meses atrás e não conseguir entender o próprio código hahaha
 
 ```python
 PRAZO_LIQUIDACAO_EM_DIAS = 30
@@ -151,7 +151,7 @@ let operacoes_liquidadas: Vec<_> = operacoes
     .collect();
 ```
 
-Vale ressaltar também a consistência da code base: se o padrão adotado é utilizar `buscar` para pegar dados, não se deveria introduzir um novo termo para uma ação já consolidada, como `get` ou `fetch`, pois eles iriam duplicar um significado que já existe no código.
+Vale ressaltar também a consistência da code base. Se o padrão adotado é utilizar `buscar` para pegar dados, não se deveria introduzir um novo termo para uma ação já consolidada, como `get` ou `fetch`, pois eles iriam duplicar um significado que já existe no código.
 
 ## Functions
 
@@ -186,7 +186,7 @@ fn processar(ordem: &Ordem, flag: bool) -> Result<(), Erro> {
 }
 ```
 
-Ela valida, precifica, salva no banco e envia e-mail, tudo junto. E o `flag` entrega o problema: um flag argument significa que a function faz uma coisa quando é `true` e outra quando é `false`, ou seja, são duas functions disfarçadas de uma. Olhando só a chamada, `processar(ordem, True)`, não dá nem para saber o que esse `True` muda.
+Ela valida, precifica, salva no banco e envia e-mail, tudo junto. E o `flag` entrega o problema, porque um flag argument significa que a function faz uma coisa quando é `true` e outra quando é `false`, ou seja, são duas functions disfarçadas de uma. Olhando só a chamada, `processar(ordem, True)`, não dá nem para saber o que esse `True` muda.
 
 Separando:
 
@@ -207,9 +207,9 @@ fn registrar_ordem(ordem: &Ordem) -> Result<(), Erro> {
 }
 ```
 
-Dessa forma a função fica mais clara para quem lê: cada linha diz o que acontece, sem precisar entender como acontece.
+Dessa forma a função fica mais clara para quem lê, já que cada linha diz o que acontece sem precisar entender como acontece.
 
-O nome da função deve revelar a sua intenção. Quando isso acontece, a chamada vira a própria forma de documentação: quem lê entende o que está acontecendo sem precisar abrir a implementação. Por isso, uma função com nome maior é preferível a uma menor sem significado.
+O nome da função deve revelar a sua intenção. Quando isso acontece, a chamada vira a própria forma de documentação, e quem lê entende o que está acontecendo sem precisar abrir a implementação. Por isso, uma função com nome maior é preferível a uma menor sem significado.
 
 ```python
 # verifica se a ordem pode ser enviada para a bolsa
@@ -253,7 +253,7 @@ if can_send_to_exchange(&ordem) {
 
 ## Top-down: The Stepdown Rule
 
-O Uncle Bob chama de *stepdown rule*: o código deve ser lido top-down, como um texto, e cada function é seguida pelas functions que ela chama, sempre um degrau abaixo.
+O Uncle Bob chama de *stepdown rule* a ideia de que o código deve ser lido top-down, como um texto, com cada function seguida pelas functions que ela chama, sempre um degrau abaixo.
 
 ```python
 def registrar_ordem(ordem):
@@ -336,11 +336,11 @@ let valor = truncar(preco * quantidade, 2);
 
 Sem esse comentário, quem lê pode achar que o `truncar` é um bug e trocar por um arredondamento.
 
-Já os que não valem: comentário que repete o código, código comentado “para não perder” e histórico de alterações no topo do arquivo. Para os dois últimos, o git já existe.
+Já os que não valem são o comentário que repete o código, o código comentado “para não perder” e o histórico de alterações no topo do arquivo. Para os dois últimos, o git já existe.
 
 ## Code Smells
 
-O último capítulo do livro é um catálogo de smells, sinais de que algo está errado. É aquele sentimento de que algo está estranho: você só ainda não sabe o quê, mas sabe que precisa olhar.
+O último capítulo do livro é um catálogo de smells, sinais de que algo está errado. É aquele sentimento de que algo está estranho. Você só ainda não sabe o quê, mas sabe que precisa olhar.
 
 Alguns dos que mais aparecem:
 
@@ -353,7 +353,7 @@ Alguns dos que mais aparecem:
 - Negative conditionals: `if not nao_esta_invalido`
 - Abstração sem uso: interface e factory para uma implementação só
 
-Esse último merece um exemplo, porque é um dos que mais aparecem em código gerado por AI: overengineering para algo simples.
+Esse último merece um exemplo, porque é um dos que mais aparecem em código gerado por AI, o overengineering para algo simples.
 
 ```python
 from abc import ABC, abstractmethod
@@ -400,9 +400,9 @@ Tudo isso para fazer `preco * 1.1`. Cada peça segue um pattern conhecido, mas o
 
 ## Arquitetura de código
 
-Até aqui, falei principalmente sobre como avaliar pequenas partes de uma code base: nomes, funções, comentários e abstrações. Mas existe outro nível de decisão que também faz diferença na hora de revisar código: como as responsabilidades estão organizadas no projeto e quais partes podem depender de quais outras.
+Até aqui, falei principalmente sobre como avaliar pequenas partes de uma code base, como nomes, funções, comentários e abstrações. Mas existe outro nível de decisão que também faz diferença na hora de revisar código, que é como as responsabilidades estão organizadas no projeto e quais partes podem depender de quais outras.
 
-Essa é uma parte que está fora do Clean Code, mas foi a que me fez buscar ajustar tudo. Quando fui revisar, o meu projeto estava todo junto dentro de uma pasta `main`, e não era claro para mim o que fazia parte do quê. O Uncle Bob tem o *Clean Architecture*, que confesso que nunca li. Mas não é preciso ser nenhum gênio para entender as principais arquiteturas de código que existem, os conceitos são relativamente simples: a arquitetura organiza o projeto como um todo, onde cada coisa fica e quem pode depender de quem. Não existe uma certa, existem padrões que se encaixam melhor de acordo com o projeto e a preferência do time.
+Essa é uma parte que está fora do Clean Code, mas foi a que me fez buscar ajustar tudo. Quando fui revisar, o meu projeto estava todo junto dentro de uma pasta `main`, e não era claro para mim o que fazia parte do quê. O Uncle Bob tem o *Clean Architecture*, que confesso que nunca li. Mas não é preciso ser nenhum gênio para entender as principais arquiteturas de código que existem, os conceitos são relativamente simples. A arquitetura organiza o projeto como um todo, onde cada coisa fica e quem pode depender de quem. Não existe uma certa, existem padrões que se encaixam melhor de acordo com o projeto e a preferência do time.
 
 Esses conceitos não são necessariamente alternativas entre si. Alguns organizam a estrutura da aplicação, outros definem como as dependências devem funcionar e outros orientam a modelagem do domínio. Inclusive, é possível combinar mais de um no mesmo projeto. Alguns dos mais conhecidos, resumidos:
 
@@ -431,7 +431,7 @@ src/
 └── main.rs      # liga tudo
 ```
 
-Só vale um cuidado, o mesmo dos code smells: uma interface só se paga quando existe uma fronteira real, como a bolsa, o banco ou o teste. Criar port para tudo vira abstração sem uso.
+Só vale um cuidado, o mesmo dos code smells. Uma interface só se paga quando existe uma fronteira real, como a bolsa, o banco ou o teste. Criar port para tudo vira abstração sem uso.
 
 Referência: [Hexagonal Architecture, GeeksforGeeks](https://www.geeksforgeeks.org/system-design/hexagonal-architecture-system-design/)
 
@@ -466,9 +466,9 @@ Referência: [Domain-Driven Design (DDD), GeeksforGeeks](https://www.geeksforgee
 
 Na prática, todos os conceitos apresentados aqui são coisas que a AI faz muito bem, se for direcionada para isso. No meu caso, o problema foi não ter feito esse direcionamento no início do projeto.
 
-De qualquer forma, não é porque a AI sabe fazer que você não deveria entender. Tudo isso é importante para a formação do “taste”. E, se você for estudante, eu realmente acredito que vale escrever código na mão, invertendo o papel que os programadores mais experientes costumam ter com a AI: você escreve, e a AI revisa e tira as suas dúvidas.
+De qualquer forma, não é porque a AI sabe fazer que você não deveria entender. Tudo isso é importante para a formação do “taste”. E, se você for estudante, eu realmente acredito que vale escrever código na mão, invertendo o papel que os programadores mais experientes costumam ter com a AI. Você escreve, e a AI revisa e tira as suas dúvidas.
 
-Não use a AI como muleta: desenvolva o seu taste.
+Não use a AI como muleta. Desenvolva o seu taste.
 
 ## Notas do autor
 
