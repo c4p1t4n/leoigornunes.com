@@ -8,7 +8,7 @@ draft: false
 
 > **Nota do autor**
 >
-> Antes de começar o artigo, vou contar sobre a sua motivação. Eu estava criando uma ferramenta em Rust que processa mensagens de market data da bolsa de valores, de forma AI first. Não escrevi uma única linha de código até iniciar a revisão.
+> Antes de começar o artigo, vou contar sobre a sua motivação. Eu estava criando uma ferramenta em Rust que processa mensagens de market data da B3, de forma AI first. Não escrevi uma única linha de código até iniciar a revisão.
 >
 > Quando fui revisar, o código funcionava, mas a arquitetura e a organização do projeto estavam péssimas. Foi então que, depois de alguns anos, peguei novamente o Clean Code do Uncle Bob e revisitei alguns conceitos, e foi aí que tive a ideia deste artigo. O próprio Kent Beck fala sobre isso; se quiser um artigo provavelmente muito melhor que o meu, fica aqui a referência, [Party of One for Code Review](https://open.substack.com/pub/tidyfirst/p/party-of-one-for-code-review). Antes de tudo, este artigo serve como notas do meu próprio aprendizado.
 
@@ -253,7 +253,11 @@ if can_send_to_exchange(&ordem) {
 
 ## Top-down: The Stepdown Rule
 
-O Uncle Bob chama isso de *stepdown rule*. A ideia é conseguir ler o código de cima para baixo, como um texto: primeiro a função principal, depois as functions que ela chama, e assim por diante, cada vez entrando em mais detalhe.
+O Uncle Bob chama isso de *stepdown rule*. A ideia é conseguir ler o código de cima para baixo, como um texto:
+
+- Primeiro, a função principal
+- Depois, as functions que ela chama
+- E assim por diante, cada vez entrando em mais detalhe
 
 ```python
 def registrar_ordem(ordem):
