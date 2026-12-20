@@ -24,7 +24,7 @@ Ter o senso de olhar e pensar “bem, não é assim que eu gostaria que meu cód
 
 ## Meaningful Names
 
-Uma das dificuldades mais recorrentes na programação sempre foi escrever bons nomes para variáveis, funções etc.
+Uma das grandes dificuldades na programação sempre foi escrever bons nomes de variáveis, funções etc.
 
 Por exemplo, ao lidar com números era sempre confuso qual nome real dar a uma variável. Um exemplo plausível para quem está começando na faculdade e fazendo seus primeiros algoritmos é um programa que calcula a média das notas:
 
@@ -207,7 +207,7 @@ fn registrar_ordem(ordem: &Ordem) -> Result<(), Erro> {
 }
 ```
 
-Dessa forma a função fica mais clara para quem lê, já que cada linha diz o que acontece sem precisar entender como acontece.
+Dessa forma a função fica mais clara para quem lê. Se quiser entender como a validação funciona, abre `validar`; se quiser saber como o preço é calculado, abre `precificar`.
 
 O nome da função deve revelar a sua intenção. Quando isso acontece, a chamada vira a própria forma de documentação, e quem lê entende o que está acontecendo sem precisar abrir a implementação. Por isso, uma função com nome maior é preferível a uma menor sem significado.
 
@@ -253,7 +253,7 @@ if can_send_to_exchange(&ordem) {
 
 ## Top-down: The Stepdown Rule
 
-O Uncle Bob chama de *stepdown rule* a ideia de que o código deve ser lido top-down, como um texto, com cada function seguida pelas functions que ela chama, sempre um degrau abaixo.
+O Uncle Bob chama isso de *stepdown rule*. A ideia é conseguir ler o código de cima para baixo, como um texto: primeiro a função principal, depois as functions que ela chama, e assim por diante, cada vez entrando em mais detalhe.
 
 ```python
 def registrar_ordem(ordem):
@@ -290,7 +290,7 @@ fn exigir_quantidade_positiva(ordem: &Ordem) -> Result<(), Erro> {
 }
 ```
 
-Por analogia, é como o sumário de um livro. Primeiro você vê os capítulos, e só se quiser desce para as seções. Quem abre o arquivo entende o fluxo inteiro na primeira function, e o detalhe fica disponível para quem precisar dele.
+Por analogia, é como o sumário de um livro. Primeiro você vê os capítulos, e só se quiser desce para as seções. No código é a mesma coisa: bate o olho na primeira function, entende o fluxo e só entra nas outras quando precisar.
 
 ## Comments
 
@@ -322,7 +322,7 @@ if cliente.pode_operar_derivativos() {
 }
 ```
 
-Mas nem todo comentário é ruim. O que vale é o que explica o porquê, aquilo que o código não tem como dizer sozinho:
+Mas nem todo comentário é ruim. Tem coisa que o código simplesmente não consegue explicar, principalmente quando existe alguma regra de negócio por trás:
 
 ```python
 # Regra do contrato: o valor é truncado em 2 casas, e não arredondado.
@@ -400,11 +400,11 @@ Tudo isso para fazer `preco * 1.1`. Cada peça segue um pattern conhecido, mas o
 
 ## Arquitetura de código
 
-Até aqui, falei principalmente sobre como avaliar pequenas partes de uma code base, como nomes, funções, comentários e abstrações. Mas existe outro nível de decisão que também faz diferença na hora de revisar código, que é como as responsabilidades estão organizadas no projeto e quais partes podem depender de quais outras.
+Até aqui falei de coisas menores, como nomes, functions, comentários e abstrações. Mas existe outro nível que também faz diferença num review: como as responsabilidades estão separadas e quem depende de quem.
 
 Essa é uma parte que está fora do Clean Code, mas foi a que me fez buscar ajustar tudo. Quando fui revisar, o meu projeto estava todo junto dentro de uma pasta `main`, e não era claro para mim o que fazia parte do quê. O Uncle Bob tem o *Clean Architecture*, que confesso que nunca li. Mas não é preciso ser nenhum gênio para entender as principais arquiteturas de código que existem, os conceitos são relativamente simples. A arquitetura organiza o projeto como um todo, onde cada coisa fica e quem pode depender de quem. Não existe uma certa, existem padrões que se encaixam melhor de acordo com o projeto e a preferência do time.
 
-Esses conceitos não são necessariamente alternativas entre si. Alguns organizam a estrutura da aplicação, outros definem como as dependências devem funcionar e outros orientam a modelagem do domínio. Inclusive, é possível combinar mais de um no mesmo projeto. Alguns dos mais conhecidos, resumidos:
+Esses nomes não representam necessariamente arquiteturas concorrentes. Eles resolvem problemas diferentes, e dá para usar mais de um no mesmo projeto. Alguns dos mais conhecidos, resumidos:
 
 ### MVC (Model, View, Controller)
 
@@ -468,7 +468,7 @@ Na prática, todos os conceitos apresentados aqui são coisas que a AI faz muito
 
 De qualquer forma, não é porque a AI sabe fazer que você não deveria entender. Tudo isso é importante para a formação do “taste”. E, se você for estudante, eu realmente acredito que vale escrever código na mão, invertendo o papel que os programadores mais experientes costumam ter com a AI. Você escreve, e a AI revisa e tira as suas dúvidas.
 
-Não use a AI como muleta. Desenvolva o seu taste.
+Não use a AI como muleta, desenvolva o seu taste.
 
 ## Notas do autor
 
